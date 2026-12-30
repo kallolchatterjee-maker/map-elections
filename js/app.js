@@ -238,6 +238,14 @@
     // no cx/cy attributes to set (that would double-offset a circle).
     routeTotal = window.UP_ROUTE.route_total || 1;
     routeLens = window.UP_ROUTE.route_lens;
+    // Precompute route length so the treaded/untreaded split can be driven
+    // manually in sync with scroll (instead of relying on DrawSVG scrubbing).
+    const routePathLen = $('#path-done').getTotalLength();
+    window._routePathLen = routePathLen;
+    $('#path-done').style.strokeDasharray = routePathLen;
+    $('#path-done').style.strokeDashoffset = routePathLen; // nothing drawn initially
+    $('#path-remaining').style.strokeDasharray = routePathLen;
+    $('#path-remaining').style.strokeDashoffset = 0; // full remaining initially
   }
 
   // Place one small marker per unique itinerary assembly directly on the drawn
@@ -546,6 +554,12 @@
         $('#progress-bar').style.width = `${(lastProgress * 100).toFixed(2)}%`;
         applyChapter(chapterForProgress(lastProgress));
         updateJourneyDay(lastProgress);
+        // Treaded (dark) and untreaded (light) portions are driven directly
+        // from the same timeline progress as the convoy flag, guaranteeing sync.
+        const rl = window._routePathLen || 1;
+        const p = lastProgress;
+        $('#path-done').style.strokeDashoffset = rl * (1 - p);
+        $('#path-remaining').style.strokeDashoffset = -rl * p;
       },
       scrollTrigger: {
         trigger: '#s2',
@@ -558,10 +572,6 @@
         scrub: 0.4,
       },
     })
-      // Covered route (darker) grows from the start; remaining route (lighter)
-      // recedes from the front so the two always meet at the flag.
-      .fromTo('.path-done', { drawSVG: '0 0' }, { drawSVG: '0 100%', duration: total, ease: 'none', immediateRender: true }, 0)
-      .fromTo('.path-remaining', { drawSVG: '0 100%' }, { drawSVG: '100% 100%', duration: total, ease: 'none' }, 0)
       .to('.dot-end', { motionPath: '.path-remaining', duration: total, immediateRender: true, ease: 'none' }, 0);
 
     tl.fromTo(povScale,
