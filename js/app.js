@@ -229,14 +229,13 @@
       if (!points || points.length < 2) throw new Error(`OSM route for ${region.name} is incomplete`);
       return `M${points[0][0]} ${points[0][1]}${points.slice(1).map((point) => `L${point[0]} ${point[1]}`).join('')}`;
     }).join('');
-    $('#path').setAttribute('d', d);
+    $('#path-done').setAttribute('d', d);
+    $('#path-remaining').setAttribute('d', d);
     const first = regions[0].path[0];
     $('#dot-start').setAttribute('cx', first[0]);
     $('#dot-start').setAttribute('cy', first[1]);
-    // .dot-end has cx=cy=0: MotionPathPlugin translates it to absolute path
-    // coordinates. Setting cx/cy here would double-offset the dot off-screen.
-    $('#dot-end').setAttribute('cx', 0);
-    $('#dot-end').setAttribute('cy', 0);
+    // .dot-end is now a flag <path> positioned by MotionPathPlugin via x/y transform;
+    // no cx/cy attributes to set (that would double-offset a circle).
     routeTotal = window.UP_ROUTE.route_total || 1;
     routeLens = window.UP_ROUTE.route_lens;
   }
@@ -249,7 +248,7 @@
     const regions = (window.UP_ROUTE && window.UP_ROUTE.regions) || [];
     const days = (window.UP_ROUTE && window.UP_ROUTE.days) || [];
     const layer = $('#stop-layer');
-    const path = $('#path');
+    const path = $('#path-remaining');
     layer.innerHTML = '';
     stopMarkers = [];
     visitedStopIdx = -1;
@@ -559,8 +558,11 @@
         scrub: 0.4,
       },
     })
-      .from('.path', { drawSVG: '0 0', duration: total, ease: 'none' }, 0)
-      .to('.dot-end', { motionPath: '.path', duration: total, immediateRender: true, ease: 'none' }, 0);
+      // Covered route (darker) grows from the start; remaining route (lighter)
+      // recedes from the front so the two always meet at the flag.
+      .fromTo('.path-done', { drawSVG: '0 0' }, { drawSVG: '0 100%', duration: total, ease: 'none', immediateRender: true }, 0)
+      .fromTo('.path-remaining', { drawSVG: '0 100%' }, { drawSVG: '100% 100%', duration: total, ease: 'none' }, 0)
+      .to('.dot-end', { motionPath: '.path-remaining', duration: total, immediateRender: true, ease: 'none' }, 0);
 
     tl.fromTo(povScale,
       { value: scaleAnchors[0].scale },
