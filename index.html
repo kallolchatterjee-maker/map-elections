@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0E2B4A" />
+  <title>उत्तर प्रदेश · 2022 Election Map | BJP Scroll Story</title>
+  <meta name="description" content="Scroll-driven SVG map of Uttar Pradesh's 403 Vidhan Sabha seats, coloured by 2022 general election results." />
+
+  <!-- Poppins for Latin + numerals, Noto Sans Devanagari for Hindi (Poppins has no Devanagari glyphs) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Slim BJP-branded masthead -->
+  <header class="masthead" id="masthead">
+    <div class="tricolor" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="masthead__inner">
+      <div class="brand">
+        <img class="brand__lotus" src="https://upload.wikimedia.org/wikipedia/commons/7/78/Logo_of_the_Bharatiya_Janata_Party.svg" alt="Bharatiya Janata Party logo" width="80" height="80" loading="eager" decoding="async" />
+        <div class="brand__text">
+          <span class="brand__hi" lang="hi">उत्तर प्रदेश · 2022 परिणाम</span>
+          <span class="brand__en">Uttar Pradesh · 2022 Vidhan Sabha Result</span>
+        </div>
+      </div>
+      <div class="masthead__actions">
+        <span class="masthead__badge" id="chapter-badge" aria-live="polite">अवलोकन · Overview</span>
+        <span class="masthead__day" id="journey-day" aria-live="polite">यात्रा क्रम · Yatra itinerary</span>
+        <button class="icon-btn" id="legend-toggle" type="button" aria-expanded="true" aria-controls="legend">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v2H3zm0 6h12v2H3zm0 6h18v2H3z"/></svg>
+          <span>वर्णिका · Legend</span>
+        </button>
+      </div>
+    </div>
+    <div class="progress" aria-hidden="true"><div class="progress__bar" id="progress-bar"></div></div>
+  </header>
+
+  <!-- Full-screen pinned map stage: vertical scroll distance comes from #s2 height -->
+  <section id="s2">
+    <svg class="map" id="map" viewBox="0 0 1500 1500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Interactive map of 403 Uttar Pradesh Vidhan Sabha constituencies coloured by 2022 winning party and margin">
+      <g class="pov" id="pov">
+        <!-- Group-level styling attributes, overwritten on individual elements as needed (tutorial style) -->
+        <g class="camera" fill="#fff" stroke="#223e6b" stroke-width="2" stroke-linejoin="round">
+          <image class="map-image" href="" x="-1500" y="-1500" width="4500" height="4500" />
+          <g id="ac-layer"></g>
+          <g id="highway-layer"></g>
+          <g id="zila-layer"></g>
+          <g id="zone-layer"></g>
+          <g id="labels-layer"></g>
+          <g id="stop-layer"></g>
+          <path class="path" id="path" fill="none" stroke="#F47C20" stroke-width="3.3" stroke-linecap="round" d="M750 750" />
+          <circle class="dot-start" id="dot-start" r="4" cx="750" cy="750" fill="#fff" stroke-width="2.4" />
+          <circle class="dot-end" id="dot-end" r="4" cx="0" cy="0" stroke-width="2.4" />
+        </g>
+      </g>
+    </svg>
+  </section>
+
+  <!-- Zone quick-navigation rail -->
+  <nav class="zone-rail" id="zone-rail" aria-label="Jump to zone"></nav>
+  <a class="map-attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" aria-label="OpenStreetMap data and OSRM routing attribution">© OpenStreetMap contributors · Routing by OSRM</a>
+
+  <!-- Scroll-driven narrative / data panel (revealed on hover at right edge) -->
+  <div class="panel-reveal-zone" id="panel-reveal-zone" aria-hidden="true"></div>
+  <aside class="panel" id="panel" aria-live="polite">
+    <button class="panel__handle" id="panel-handle" type="button" aria-label="Toggle details panel" aria-expanded="false">
+      <span></span>
+    </button>
+    <div class="panel__scroll" id="panel-content"></div>
+  </aside>
+
+  <!-- Fixed party + margin colour legend -->
+  <section class="legend" id="legend" aria-label="Result colour legend">
+    <div class="legend__head">
+      <strong>वर्णिका · Colour key</strong>
+      <span class="legend__note">2022 सामान्य चुनाव · General election 2022 (not by-elections)</span>
+    </div>
+    <div class="legend__bands">
+      <span>अंतर / Margin:</span>
+      <b>&lt;5%</b><b>5–10%</b><b>10–20%</b><b>20%+</b>
+    </div>
+    <div class="legend__parties" id="legend-parties"></div>
+  </section>
+
+  <!-- Hover / tap detail card -->
+  <div class="tooltip" id="tooltip" role="status" hidden></div>
+
+  <noscript>
+    <div class="noscript">This interactive map needs JavaScript. The underlying metadata and results are in <code>data/up_map_data.json</code>.</div>
+  </noscript>
+
+  <script src="js/gsap.min.js"></script>
+  <script src="js/ScrollTrigger.min.js"></script>
+  <script src="js/DrawSVGPlugin.min.js"></script>
+  <script src="js/MotionPathPlugin.min.js"></script>
+  <script src="data/up_map_data.js"></script>
+  <script src="data/up_highways.js"></script>
+  <script src="data/up_route.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

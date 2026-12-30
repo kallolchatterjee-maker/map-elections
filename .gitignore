@@ -1,0 +1,6 @@
+_preview_*.png
+*.download
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
