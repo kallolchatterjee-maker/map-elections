@@ -15,9 +15,9 @@
   const VB = 1500;
   const ZONE_ORDER = ['Paschim', 'Braj', 'Awadh', 'Kanpur', 'Gorakhpur', 'Kashi'];
   const PALETTE_LABELS = {
-    BJP: 'BJP · भाजपा', SP: 'SP · सपा', BSP: 'BSP · बसपा', INC: 'INC · कांग्रेस',
-    RLD: 'RLD · रालोद', ADAL: 'ADAL · अपना दल', SBSP: 'SBSP · सभाप',
-    NINSHAD: 'NINSHAD · निषाद', JDL: 'JDL · जनाधिकार', OTHER: 'Other · अन्य',
+    BJP: 'भाजपा', SP: 'सपा', BSP: 'बसपा', INC: 'कांग्रेस',
+    RLD: 'रालोद', ADAL: 'अपना दल', SBSP: 'सभाप',
+    NINSHAD: 'निषाद', JDL: 'जनाधिकार', OTHER: 'अन्य',
   };
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -624,7 +624,7 @@
 
     if (zone && kf.type === 'acs') buildZoneACLabels(zone);
 
-    $('#chapter-badge').textContent = kf.badge || 'अवलोकन · Overview';
+    $('#chapter-badge').textContent = kf.badge || 'अवलोकन';
     $('#zone-rail').querySelectorAll('.zone-rail__btn').forEach((b, i) => {
       b.classList.toggle('is-active', ZONE_ORDER[i] === zone);
     });
@@ -643,7 +643,7 @@
       byZone.get(d.zone).push(d);
     });
 
-    let out = `<div class="itinerary"><div class="tally__title"><span>यात्रा क्रम · Itinerary</span><span class="itinerary__counter" id="itinerary-counter">यात्रा · ${String((activeDayIdx ?? -1) + 1).padStart(2, '0')} / ${(route.days || []).length}</span></div>`;
+    let out = `<div class="itinerary"><div class="tally__title"><span>यात्रा क्रम</span><span class="itinerary__counter" id="itinerary-counter">यात्रा · ${String((activeDayIdx ?? -1) + 1).padStart(2, '0')} / ${(route.days || []).length}</span></div>`;
     byZone.forEach((items, zone) => {
       const z = DATA.zones.find((x) => x.name === zone);
       const hi = (items[0] && items[0].zone_hi) || (z && z.hi) || zone;
@@ -680,17 +680,17 @@
     const bjp = counts.BJP || 0;
     const days = (window.UP_ROUTE && window.UP_ROUTE.days) ? window.UP_ROUTE.days.length : 0;
     return `
-      <div class="panel__kicker">2022 विधानसभा चुनाव · Election result</div>
+      <div class="panel__kicker">2022 विधानसभा चुनाव</div>
       <h1>उत्तर प्रदेश</h1>
-      <h2><small>Uttar Pradesh · 403 Vidhan Sabha seats</small></h2>
-      <p class="panel__lede">Scroll through the 6-zone yatra route and explore 2022 Vidhan Sabha results. Hover or tap any constituency for details.</p>
+      <h2><small>उत्तर प्रदेश · 403 विधानसभा सीटें</small></h2>
+      <p class="panel__lede">6 क्षेत्रों की यात्रा मार्ग स्क्रॉल करें और 2022 विधानसभा परिणाम देखें। विवरण के लिए कोई भी क्षेत्र चुनें।</p>
       <div class="panel__stat-row">
-        <div class="stat"><b>403</b><span>ACs</span><span class="hi">विधानसभा</span></div>
-        <div class="stat"><b>6</b><span>Zones</span><span class="hi">क्षेत्र</span></div>
-        <div class="stat"><b>${days}</b><span>Days</span><span class="hi">यात्रा दिन</span></div>
+        <div class="stat"><b>403</b><span>सीटें</span><span class="hi">विधानसभा</span></div>
+        <div class="stat"><b>6</b><span>क्षेत्र</span><span class="hi">क्षेत्र</span></div>
+        <div class="stat"><b>${days}</b><span>दिन</span><span class="hi">यात्रा दिन</span></div>
       </div>
       ${itineraryHTML()}
-      <div class="panel__footer">Hover or tap any constituency for AC number, name, party zila, zone and 2022 winner.</div>
+      <div class="panel__footer">विवरण के लिए कोई भी क्षेत्र चुनें: विधानसभा संख्या, नाम, पार्टी जिला, क्षेत्र और 2022 विजेता।</div>
     `;
   }
 
@@ -698,41 +698,41 @@
     return `
       <div class="panel__kicker">${kicker}</div>
       <h1>${htmlEsc(z.hi)}</h1>
-      <h2><small>${htmlEsc(z.name)} · Zone</small></h2>
+      <h2><small>${htmlEsc(z.name)} · क्षेत्र</small></h2>
     `;
   }
 
   function zoneStats(z) {
     return `
       <div class="panel__stat-row">
-        <div class="stat"><b>${z.acs}</b><span>ACs</span><span class="hi">विधानसभा</span></div>
-        <div class="stat"><b>${z.zilas}</b><span>Party Zila</span><span class="hi">पार्टी ज़िले</span></div>
-        <div class="stat"><b>${z.districts}</b><span>Districts</span><span class="hi">ज़िले</span></div>
+        <div class="stat"><b>${z.acs}</b><span>सीटें</span><span class="hi">विधानसभा</span></div>
+        <div class="stat"><b>${z.zilas}</b><span>पार्टी जिला</span><span class="hi">पार्टी ज़िले</span></div>
+        <div class="stat"><b>${z.districts}</b><span>जिले</span><span class="hi">ज़िले</span></div>
       </div>
     `;
   }
 
   function zonePanel(z) {
     const chips = z.zilaNames.map((n) => `<button class="chip" type="button" data-zila="${htmlEsc(n)}">${htmlEsc(n.replace(/ (Jila|Mahanagar|Zila)$/i, ''))}</button>`).join('');
-    return `${zoneHeader(z, `क्षेत्र ${ZONE_ORDER.indexOf(z.name) + 1}/6 · Zone`)}
-      <p class="panel__lede">${z.acs} विधानसभा · ${z.zilas} पार्टी ज़िले · ${z.districts} प्रशासनिक ज़िले · ${z.ls} Lok Sabha seats touched.</p>
+    return `${zoneHeader(z, `क्षेत्र ${ZONE_ORDER.indexOf(z.name) + 1}/6`)}
+      <p class="panel__lede">${z.acs} विधानसभा · ${z.zilas} पार्टी ज़िले · ${z.districts} प्रशासनिक ज़िले · ${z.ls} लोकसभा सीटें।</p>
       ${zoneStats(z)}
       ${itineraryHTML(z.name)}
       <div class="panel__divider"></div>
-      <div class="tally__title"><span>पार्टी ज़िले · Party zilas</span><span>${z.zilas}</span></div>
+      <div class="tally__title"><span>पार्टी ज़िले</span><span>${z.zilas}</span></div>
       <div class="chips">${chips}</div>
-      <div class="panel__footer">Continue scrolling to sweep through this zone's party zilas, then see the full AC list and 2022 results.</div>
+      <div class="panel__footer">स्क्रॉल जारी रखें: इस क्षेत्र के पार्टी ज़िले, फिर पूरी विधानसभा सूची और 2022 परिणाम।</div>
     `;
   }
 
   function zilaPanel(z) {
     const zilas = DATA.zilas.filter((x) => x.zone === z.name);
     const items = zilas.map((g) => {
-      const c = DATA.palette[g.top] || DATA.palette.OTHER;
-      return `<button class="zila-sweep-item" type="button" data-zila="${htmlEsc(g.name)}"><span class="ac-dot" style="background:${c.base}"></span><b>${htmlEsc(g.name)}</b><small>${g.count} AC · ${g.top}</small></button>`;
+        const c = DATA.palette[g.top] || DATA.palette.OTHER;
+        return `<button class="zila-sweep-item" type="button" data-zila="${htmlEsc(g.name)}"><span class="ac-dot" style="background:${c.base}"></span><b>${htmlEsc(g.name)}</b><small>${g.count} विधानसभा · ${g.top}</small></button>`;
     }).join('');
-    return `${zoneHeader(z, 'ज़िले · Party zila sweep')}
-      <p class="panel__lede">${z.zilas} party zilas dissolved from ${z.acs} AC polygons. Boundaries are derived from AC No joins — no AC split across two party zilas.</p>
+    return `${zoneHeader(z, 'पार्टी जिला स्वीप')}
+      <p class="panel__lede">${z.zilas} पार्टी ज़िले, ${z.acs} विधानसभा से बने। सीमाएँ विधानसभा संख्या जोड़ से बनी हैं।</p>
       <div class="zila-sweep-list">${items}</div>
     `;
   }
@@ -745,7 +745,7 @@
     });
     let out = '<div class="ac-groups">';
     groups.forEach((list, zila) => {
-      out += `<div class="ac-group"><div class="ac-group__head"><span>${htmlEsc(zila)}</span><small>${list.length} AC</small></div><ul class="ac-list">`;
+      out += `<div class="ac-group"><div class="ac-group__head"><span>${htmlEsc(zila)}</span><small>${list.length} विधानसभा</small></div><ul class="ac-list">`;
       list.forEach((a) => {
         const c = DATA.palette[a.p] || DATA.palette.OTHER;
         out += `<li data-ac="${a.no}" tabindex="0"><span class="ac-no">${a.no}</span><span class="ac-dot" style="background:${c.shades[a.b]}"></span><span class="ac-name" title="${htmlEsc(a.n)}">${htmlEsc(a.n)}</span><span class="ac-party" style="background:${c.base}">${a.p}</span><span class="ac-margin">${a.mp}%</span></li>`;
@@ -757,29 +757,29 @@
 
   function acPanel(z) {
     const acs = DATA.acs.filter((a) => a.zn === z.name);
-    return `${zoneHeader(z, 'विधानसभा सूची · AC list & 2022 result')}
-      <p class="panel__lede">${z.acs} constituencies by party zila. Swatch shade = winning margin share of valid votes.</p>
+    return `${zoneHeader(z, 'विधानसभा सूची और 2022 परिणाम')}
+      <p class="panel__lede">${z.acs} क्षेत्र, पार्टी जिला अनुसार। रंग की गहराई = विजय अंतर।</p>
       <div class="controls">
-        <input id="ac-search" type="search" placeholder="Search AC name / number…" aria-label="Search constituencies" />
-        <select id="ac-filter" aria-label="Filter by party"><option value="">All parties</option>${Object.keys(DATA.palette).map((p) => `<option value="${p}">${p}</option>`).join('')}</select>
+        <input id="ac-search" type="search" placeholder="विधानसभा नाम / संख्या खोजें…" aria-label="विधानसभा खोजें" />
+        <select id="ac-filter" aria-label="पार्टी अनुसार फ़िल्टर"><option value="">सभी पार्टियाँ</option>${Object.keys(DATA.palette).map((p) => `<option value="${p}">${p}</option>`).join('')}</select>
       </div>
       <div id="ac-groups-wrap">${acListHTML(acs)}</div>
-      <div class="panel__footer">Select a row to highlight that constituency on the map.</div>
+      <div class="panel__footer">किसी पंक्ति को चुनें ताकि मानचित्र पर वह क्षेत्र हाइलाइट हो।</div>
     `;
   }
 
   function outroPanel() {
     const bjp = DATA.acs.filter((a) => a.p === 'BJP').length;
     return `
-      <div class="panel__kicker">सारांश · Summary</div>
+      <div class="panel__kicker">सारांश</div>
       <h1>2022 परिणाम</h1>
-      <h2><small>403 seats · 6 zones · 98 party zilas</small></h2>
-      <p class="panel__lede">BJP won <strong>${bjp} of 403</strong> seats in the 2022 Uttar Pradesh general election. Shading encodes the winner's margin as a share of valid votes.</p>
-      <div class="callout">Colour key is fixed across all maps and states. This visual shows 2022 general election results, not later by-election results.</div>
+      <h2><small>403 सीटें · 6 क्षेत्र · 98 पार्टी जिले</small></h2>
+      <p class="panel__lede">2022 उत्तर प्रदेश चुनाव में भाजपा ने <strong>403 में से ${bjp}</strong> सीटें जीतीं। रंग की गहराई विजय अंतर दर्शाती है।</p>
+      <div class="callout">रंग कुंजी सभी मानचित्रों और राज्यों में एक समान है। यह 2022 सामान्य चुनाव परिणाम है, बाद के उपचुनाव नहीं।</div>
       <div class="panel__divider"></div>
       ${itineraryHTML()}
       <div class="panel__divider"></div>
-      <div class="tally__title"><span>क्षेत्र · Zones</span><span>403 AC</span></div>
+      <div class="tally__title"><span>क्षेत्र</span><span>403 विधानसभा</span></div>
       <div class="chips">${DATA.zones.map((z) => `<button class="chip" type="button" data-jump-zone="${z.name}">${htmlEsc(z.hi)} · ${z.acs}</button>`).join('')}</div>
     `;
   }

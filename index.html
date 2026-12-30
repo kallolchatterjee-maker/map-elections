@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#0E2B4A" />
-  <title>उत्तर प्रदेश · 2022 Election Map | BJP Scroll Story</title>
-  <meta name="description" content="Scroll-driven SVG map of Uttar Pradesh's 403 Vidhan Sabha seats, coloured by 2022 general election results." />
+  <title>उत्तर प्रदेश · 2022 विधानसभा चुनाव मानचित्र</title>
+  <meta name="description" content="उत्तर प्रदेश के 403 विधानसभा क्षेत्रों का स्क्रॉल-चालित मानचित्र, 2022 चुनाव परिणाम अनुसार।" />
 
   <!-- Poppins for Latin + numerals, Noto Sans Devanagari for Hindi (Poppins has no Devanagari glyphs) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,14 +21,13 @@
     <div class="masthead__inner">
       <div class="brand">
         <img class="brand__lotus" src="https://upload.wikimedia.org/wikipedia/commons/7/78/Logo_of_the_Bharatiya_Janata_Party.svg" alt="Bharatiya Janata Party logo" width="80" height="80" loading="eager" decoding="async" />
-        <div class="brand__text">
-          <span class="brand__hi" lang="hi">उत्तर प्रदेश · 2022 परिणाम</span>
-          <span class="brand__en">Uttar Pradesh · 2022 Vidhan Sabha Result</span>
-        </div>
+    <div class="brand__text">
+      <span class="brand__hi" lang="hi">उत्तर प्रदेश</span>
+    </div>
       </div>
       <div class="masthead__actions">
-        <span class="masthead__badge" id="chapter-badge" aria-live="polite">अवलोकन · Overview</span>
-        <span class="masthead__day" id="journey-day" aria-live="polite">यात्रा क्रम · Yatra itinerary</span>
+        <span class="masthead__badge" id="chapter-badge" aria-live="polite">अवलोकन</span>
+        <span class="masthead__day" id="journey-day" aria-live="polite">यात्रा क्रम</span>
       <span class="masthead__day" id="journey-today" aria-live="polite"></span>
         <button class="icon-btn" id="legend-toggle" type="button" aria-expanded="true" aria-controls="legend">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v2H3zm0 6h12v2H3zm0 6h18v2H3z"/></svg>
@@ -75,13 +74,13 @@
   </aside>
 
   <!-- Fixed party + margin colour legend -->
-  <section class="legend" id="legend" aria-label="Result colour legend">
+  <section class="legend" id="legend" aria-label="वर्णिका">
     <div class="legend__head">
-      <strong>वर्णिका · Colour key</strong>
-      <span class="legend__note">2022 सामान्य चुनाव · General election 2022 (not by-elections)</span>
+      <strong>वर्णिका</strong>
+      <span class="legend__note">2022 सामान्य चुनाव (उपचुनाव नहीं)</span>
     </div>
     <div class="legend__bands">
-      <span>अंतर / Margin:</span>
+      <span>अंतर:</span>
       <b>&lt;5%</b><b>5–10%</b><b>10–20%</b><b>20%+</b>
     </div>
     <div class="legend__parties" id="legend-parties"></div>

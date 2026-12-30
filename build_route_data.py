@@ -268,7 +268,7 @@ def build_route():
     zone_stops = {}
     keyframes = [{
         "type": "overview", "zone": None, "key": "overview",
-        "cx": 750.0, "cy": 750.0, "badge": "अवलोकन · Overview",
+        "cx": 750.0, "cy": 750.0, "badge": "अवलोकन",
         "detailed_idx": 0,
     }]
     route_lens = [0.0]
@@ -295,7 +295,7 @@ def build_route():
     route_lens.append(round(length, 2))
     keyframes.append({
         "type": "outro", "zone": None, "key": "outro",
-        "cx": 750.0, "cy": 750.0, "badge": "सारांश · Summary",
+        "cx": 750.0, "cy": 750.0, "badge": "सारांश",
         "detailed_idx": 0,
     })
     if len(route_lens) != len(keyframes) or any(a > b for a, b in zip(route_lens, route_lens[1:])):
