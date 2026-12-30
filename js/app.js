@@ -31,9 +31,9 @@
     const mon = DEVA_MONTHS[m[2]];
     const year = parseInt(m[3], 10);
     if (mon === undefined || isNaN(day) || isNaN(year)) return null;
-    return new Date(Date.UTC(year, mon, day));
+    return new Date(year, mon, day);
   }
-  function todayDateKey(){ const d = new Date(); return d.getUTCDate() + '-' + d.getUTCMonth() + '-' + d.getUTCFullYear(); }
+  function todayDateKey(d){ const x = d || new Date(); return x.getDate() + '-' + x.getMonth() + '-' + x.getFullYear(); }
   let todayDayIdx = null;
 
   let DATA;
@@ -1030,7 +1030,7 @@
     const routeDays = window.UP_ROUTE && window.UP_ROUTE.days ? window.UP_ROUTE.days : [];
     for (let i = 0; i < routeDays.length; i++) {
       const dd = parseDevanagariDate(routeDays[i].date);
-      if (dd) { const k = dd.getUTCDate() + '-' + dd.getUTCMonth() + '-' + dd.getUTCFullYear(); if (k === todayKey) { todayDayIdx = i; break; } }
+      if (dd) { const k = dd.getDate() + '-' + dd.getMonth() + '-' + dd.getFullYear(); if (k === todayKey) { todayDayIdx = i; break; } }
     }
     if (todayDayIdx != null) {
       const td = routeDays[todayDayIdx];
