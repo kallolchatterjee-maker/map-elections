@@ -21,6 +21,21 @@
   };
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
+  const DEVA_DIGITS = {'०':'0','१':'1','२':'2','३':'3','४':'4','५':'5','६':'6','७':'7','८':'8','९':'9'};
+  const DEVA_MONTHS = {'जनवरी':0,'फरवरी':1,'मार्च':2,'अप्रैल':3,'मई':4,'जून':5,'जुलाई':6,'अगस्त':7,'सितम्बर':8,'अक्टूबर':9,'नवम्बर':10,'दिसम्बर':11};
+  function devaToNum(s){ return String(s).replace(/[०-९]/g, c => DEVA_DIGITS[c]); }
+  function parseDevanagariDate(dateStr){
+    const m = String(dateStr).trim().match(/^(\d{1,2})\s+(\S+)\s+(\d{4})$/);
+    if (!m) return null;
+    const day = parseInt(devaToNum(m[1]), 10);
+    const mon = DEVA_MONTHS[m[2]];
+    const year = parseInt(m[3], 10);
+    if (mon === undefined || isNaN(day) || isNaN(year)) return null;
+    return new Date(Date.UTC(year, mon, day));
+  }
+  function todayDateKey(){ const d = new Date(); return d.getUTCDate() + '-' + d.getUTCMonth() + '-' + d.getUTCFullYear(); }
+  let todayDayIdx = null;
+
   let DATA;
   let byAC = new Map();
   let acPaths = new Map();
@@ -276,15 +291,17 @@
           class: 'stop-marker',
           cx: p.x.toFixed(2), cy: p.y.toFixed(2), r: '2.6',
           'data-ac': s.ac, 'data-day-idx': s.dayIdx, 'data-lens': lens.toFixed(2),
+          'data-appended': '0',
         });
-        layer.appendChild(node);
-        stopMarkers.push({ lens, node });
+        // Only render the city marker once the convoy travels past it.
+        stopMarkers.push({ lens, node, appended: false });
       });
     });
     stopMarkers.sort((a, b) => a.lens - b.lens);
   }
 
-  // Light up markers passed by .dot-end; highlight the most recently reached one.
+  // Light up markers passed by .dot-end; render a city marker only when the
+  // convoy reaches it, then keep it lit as visited.
   function syncStopMarkers(distance) {
     if (!stopMarkers.length) return;
     let idx = -1;
@@ -292,8 +309,15 @@
     if (idx === visitedStopIdx) return;
     const from = Math.min(visitedStopIdx, idx) + 1;
     const to = Math.max(visitedStopIdx, idx);
+    const layer = $('#stop-layer');
     for (let i = from; i <= to; i++) {
-      stopMarkers[i].node.classList.toggle('is-visited', i <= idx);
+      const m = stopMarkers[i];
+      const becomingVisited = i <= idx;
+      m.node.classList.toggle('is-visited', becomingVisited);
+      if (becomingVisited && !m.appended) {
+        layer.appendChild(m.node);
+        m.appended = true;
+      }
     }
     if (visitedStopIdx >= 0) stopMarkers[visitedStopIdx].node.classList.remove('is-current');
     if (idx >= 0) stopMarkers[idx].node.classList.add('is-current');
@@ -623,7 +647,7 @@
           }).join('')
           : '—';
         out += `
-          <button type="button" class="itinerary__day" data-day="${d.day}" data-day-idx="${(route.days || []).indexOf(d)}" data-zone="${htmlEsc(d.zone)}" aria-current="false">
+          <button type="button" class="itinerary__day${(route.days || []).indexOf(d) === todayDayIdx ? ' is-today' : ''}" data-day="${d.day}" data-day-idx="${(route.days || []).indexOf(d)}" data-zone="${htmlEsc(d.zone)}" aria-current="false">
             <div class="itinerary__day-meta">
               <span class="itinerary__day-num">Day ${d.day}</span>
               <span class="itinerary__day-date">${htmlEsc(d.date || '')}</span>
@@ -988,6 +1012,19 @@
   /* ------------------------------------------------------------------ init */
   loadData().then((d) => {
     DATA = d;
+    // Match today's Gregorian date to the itinerary day so the "today" city
+    // can be highlighted. Itinerary dates are Devanagari (e.g. 30 दिसम्बर 2026).
+    const todayKey = todayDateKey();
+    const routeDays = window.UP_ROUTE && window.UP_ROUTE.days ? window.UP_ROUTE.days : [];
+    for (let i = 0; i < routeDays.length; i++) {
+      const dd = parseDevanagariDate(routeDays[i].date);
+      if (dd) { const k = dd.getUTCDate() + '-' + dd.getUTCMonth() + '-' + dd.getUTCFullYear(); if (k === todayKey) { todayDayIdx = i; break; } }
+    }
+    if (todayDayIdx != null) {
+      const td = routeDays[todayDayIdx];
+      const elToday = $('#journey-today');
+      if (elToday) elToday.textContent = `दिन ${String(td.day).padStart(2, '0')} · ${td.date} (${td.zone_hi || td.zone})`;
+    }
     buildMapImage();
     keyframes = buildKeyframes();
     buildMap();
