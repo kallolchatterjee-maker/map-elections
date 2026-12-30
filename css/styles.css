@@ -150,7 +150,7 @@ button { font: inherit; }
 /* Layers, bottom to top: AC fill/boundary -> zila -> zone -> labels */
 .ac {
   stroke: #FFFFFF;
-  stroke-width: 0.65;
+  stroke-width: 0.25;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
   cursor: pointer;
@@ -164,8 +164,8 @@ button { font: inherit; }
 }
 .zila-boundary {
   fill: none;
-  stroke: rgba(14, 43, 74, .66);
-  stroke-width: 1.45;
+  stroke: rgba(14, 43, 74, .5);
+  stroke-width: 0.4;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
   pointer-events: none;
@@ -173,7 +173,7 @@ button { font: inherit; }
 .zone-boundary {
   fill: none;
   stroke: var(--navy);
-  stroke-width: 2.9;
+  stroke-width: 0.9;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
   pointer-events: none;
@@ -181,12 +181,12 @@ button { font: inherit; }
 .state-outline {
   fill: none;
   stroke: var(--saffron-deep);
-  stroke-width: 3.6;
+  stroke-width: 0.7;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
   pointer-events: none;
 }
-.highway {
+.highway { display: none;
   fill: none;
   stroke: #657E8C;
   stroke-width: 0.7;

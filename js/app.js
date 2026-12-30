@@ -98,13 +98,13 @@
 
     DATA.acs.forEach((a) => {
       const shades = DATA.palette[a.p].shades;
-      const path = el('path', {
-        class: 'ac',
-        d: a.d,
-        fill: shades[a.b],
-        stroke: '#FFFFFF',
-        'stroke-width': '0.65',
-        'data-no': a.no,
+        const path = el('path', {
+          class: 'ac',
+          d: a.d,
+          fill: shades[a.b],
+          stroke: '#FFFFFF',
+          'stroke-width': '0.25',
+          'data-no': a.no,
         tabindex: '0',
         role: 'button',
         'aria-label': `AC ${a.no} ${a.n}, ${a.z}, ${a.zn}, 2022 winner ${a.p}, margin ${a.mp}%`,
@@ -115,12 +115,12 @@
     });
 
     Object.values(DATA.paths.zilas).forEach((d) => {
-      zilaLayer.appendChild(el('path', { class: 'zila-boundary', d, fill: 'none', stroke: 'rgba(14,43,74,.66)', 'stroke-width': '1.45' }));
+      zilaLayer.appendChild(el('path', { class: 'zila-boundary', d, fill: 'none', stroke: 'rgba(14,43,74,.5)', 'stroke-width': '0.4' }));
     });
     ZONE_ORDER.forEach((z) => {
-      zoneLayer.appendChild(el('path', { class: 'zone-boundary', 'data-zone': z, d: DATA.paths.zones[z] || '', fill: 'none', stroke: '#0E2B4A', 'stroke-width': '2.9' }));
+      zoneLayer.appendChild(el('path', { class: 'zone-boundary', 'data-zone': z, d: DATA.paths.zones[z] || '', fill: 'none', stroke: '#0E2B4A', 'stroke-width': '0.9' }));
     });
-    zoneLayer.appendChild(el('path', { class: 'state-outline', d: DATA.paths.state, fill: 'none', stroke: '#C8520B', 'stroke-width': '3.6' }));
+    zoneLayer.appendChild(el('path', { class: 'state-outline', d: DATA.paths.state, fill: 'none', stroke: '#C8520B', 'stroke-width': '0.7' }));
 
     const zl = el('g', { id: 'zone-labels' });
     const dil = el('g', { id: 'zila-labels' });
