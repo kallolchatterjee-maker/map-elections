@@ -493,7 +493,7 @@
     const total = keyframes.length - 1;
     const s2 = $('#s2');
     const vh = window.innerHeight;
-    s2.style.height = `${Math.round((total * 0.9 + 1) * vh)}px`;
+    s2.style.height = `${Math.round((total * 2.0 + 1) * vh)}px`;
     buildCameraAnchors();
 
     xTo = gsap.quickTo('.pov > g', 'x', { duration: 0.001, overwrite: true });
