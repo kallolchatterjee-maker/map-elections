@@ -233,10 +233,10 @@ button { font: inherit; }
    while the fixed .dot-start keeps a saffron ring to mark the origin. */
 .dot-start { stroke: var(--saffron-deep); }
 .dot-end.flag {
-  fill: #DC2626;
-  stroke: #B91C1C;
-  stroke-width: 1.4;
-  filter: drop-shadow(0 0 7px rgba(220, 38, 38, .8));
+  width: 16px;
+  height: 16px;
+  filter: drop-shadow(0 0 6px rgba(244, 124, 32, .9));
+  pointer-events: none;
 }
 
 /* Itinerary assembly stop markers: unlit until the white .dot-end passes them */
