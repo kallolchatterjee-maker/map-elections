@@ -1048,9 +1048,22 @@
     bindControls();
     bindMastheadScroll();
     buildTimeline();
-    applyChapter(0);
-    updateJourneyDay(0);
-    $('#progress-bar').style.width = '0%';
+    if (todayDayIdx != null) {
+      const td = window.UP_ROUTE.days[todayDayIdx];
+      const dist = (td.start_lens + td.end_lens) / 2;
+      const p = Math.min(1, Math.max(0, dist / routeTotal));
+      const scrollable = Math.max(1, $('#s2').offsetHeight - window.innerHeight);
+      window.scrollTo({ top: $('#s2').offsetTop + p * scrollable, behavior: 'instant' });
+      lastProgress = p;
+      if (tl) tl.progress(p);
+      applyChapter(chapterForProgress(p));
+      updateJourneyDay(p);
+      $('#progress-bar').style.width = `${(p * 100).toFixed(2)}%`;
+    } else {
+      applyChapter(0);
+      updateJourneyDay(0);
+      $('#progress-bar').style.width = '0%';
+    }
     if (window.innerWidth <= 760) {
       $('#legend').classList.add('is-hidden');
       $('#legend-toggle').setAttribute('aria-expanded', 'false');
