@@ -273,7 +273,7 @@ button { font: inherit; }
   opacity: 0;
 }
 .map-label--zone { font-size: 26px; stroke-width: 5px; fill: var(--navy); letter-spacing: .02em; }
-.map-label--zone-sub { font-family: var(--font-latin); font-size: 12px; font-weight: 700; letter-spacing: .12em; stroke-width: 3px; fill: var(--saffron-deep); text-transform: uppercase; }
+.map-label--zone-sub { font-family: var(--font-hi); font-size: 12px; font-weight: 700; letter-spacing: .02em; stroke-width: 3px; fill: var(--saffron-deep); }
 .map-label--zila { font-size: 7px; stroke-width: 2px; fill: #2D4052; }
 .map-label--acno { font-family: var(--font-latin); font-size: 4px; font-weight: 700; stroke-width: 1.5px; fill: rgba(20,38,56,.7); }
 #zone-labels, #zila-labels, #ac-labels { opacity: 0; transition: opacity .3s ease; }
@@ -472,9 +472,10 @@ button { font: inherit; }
 .ac-list li:hover, .ac-list li:focus-visible { background: #FFF3E4; outline: none; }
 .ac-no { width: 24px; flex: none; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
 .ac-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
-.ac-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }
-.ac-margin { font-size: 9.8px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
-.ac-party { font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 4px; color: #fff; }
+.ac-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); font-family: var(--font-hi); }
+.ac-margin { font-size: 9.8px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+.ac-party { font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 4px; color: #fff; flex: none; white-space: nowrap; font-family: var(--font-hi); }
+.itinerary__day-stops, .ac-group__head span, .zila-sweep-item b { font-family: var(--font-hi); }
 
 .zila-sweep-list { display: flex; flex-direction: column; gap: 7px; margin-top: 12px; }
 .zila-sweep-item {
@@ -550,6 +551,7 @@ button { font: inherit; }
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(12,24,36,.18);
   pointer-events: none;
+  font-family: var(--font-hi);
   font-size: 11.5px;
   line-height: 1.5;
 }
@@ -571,7 +573,7 @@ button { font: inherit; }
 }
 .map-attribution:hover, .map-attribution:focus-visible { color: var(--navy); text-decoration: underline; }
 .tooltip__top { display: flex; align-items: center; gap: 8px; }
-.tooltip__no { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 5px; background: var(--saffron); color: #fff; }
+.tooltip__no { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 5px; background: var(--saffron); color: #fff; flex: none; white-space: nowrap; }
 .tooltip__name { font-weight: 700; font-size: 13px; }
 .tooltip__meta { color: #B9CEE1; font-size: 10.5px; margin-top: 3px; }
 .tooltip__result { display: flex; align-items: center; gap: 7px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.16); }

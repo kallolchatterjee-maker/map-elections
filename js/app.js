@@ -20,6 +20,15 @@
     NINSHAD: 'निषाद', JDL: 'जनाधिकार', OTHER: 'अन्य',
   };
   const SVG_NS = 'http://www.w3.org/2000/svg';
+  const HI_NAMES = window.UP_HI_NAMES || {};
+  function hiLookup(cat, val) {
+    const m = HI_NAMES[cat] || {};
+    return (val != null && m[val]) || val || '';
+  }
+  function hiZone(val) {
+    const z = DATA && DATA.zones && DATA.zones.find((x) => x.name === val);
+    return (z && z.hi) || hiLookup('zones', val) || val || '';
+  }
 
   const DEVA_DIGITS = {'०':'0','१':'1','२':'2','३':'3','४':'4','५':'5','६':'6','७':'7','८':'8','९':'9'};
   const DEVA_MONTHS = {'जनवरी':0,'फरवरी':1,'मार्च':2,'अप्रैल':3,'मई':4,'जून':5,'जुलाई':6,'अगस्त':7,'सितम्बर':8,'अक्टूबर':9,'नवम्बर':10,'दिसम्बर':11};
@@ -107,7 +116,7 @@
           'data-no': a.no,
         tabindex: '0',
         role: 'button',
-        'aria-label': `AC ${a.no} ${a.n}, ${a.z}, ${a.zn}, 2022 winner ${a.p}, margin ${a.mp}%`,
+        'aria-label': `विधानसभा ${a.no} ${hiLookup('ac', a.n)}, ${hiLookup('district', a.z)}, ${hiZone(a.zn)}, 2022 विजेता ${PALETTE_LABELS[a.p] || a.p}`,
       });
       acLayer.appendChild(path);
       acPaths.set(a.no, path);
@@ -130,10 +139,11 @@
     DATA.zones.forEach((z) => {
       const y = z.c[1] - 4;
       zl.appendChild(el('text', { class: 'map-label map-label--zone', x: z.c[0], y }, z.hi));
-      zl.appendChild(el('text', { class: 'map-label map-label--zone-sub', x: z.c[0], y: y + 20 }, z.name));
+      zl.appendChild(el('text', { class: 'map-label map-label--zone-sub', x: z.c[0], y: y + 20 }, `${z.acs} सीटें`));
     });
     DATA.zilas.forEach((z) => {
-      const t = el('text', { class: 'map-label map-label--zila', x: z.c[0], y: z.c[1] }, z.name.replace(/ (Jila|Mahanagar|Zila|Gramin|Uttar|Dakshin)$/i, ''));
+      const baseName = z.name.replace(/ (Jila|Mahanagar|Zila|Gramin|Uttar|Dakshin)$/i, '');
+      const t = el('text', { class: 'map-label map-label--zila', x: z.c[0], y: z.c[1] }, hiLookup('district', baseName));
       t.dataset.zone = z.zone;
       dil.appendChild(t);
     });
@@ -666,7 +676,7 @@
         const stopText = (d.stops || []).length
           ? (d.stops || []).map((no, i) => {
             const a = byAC.get(Number(no));
-            const name = htmlEsc(a ? a.n : `AC ${no}`);
+            const name = htmlEsc(a ? hiLookup('ac', a.n) : `विधानसभा ${no}`);
             return `<span class="itinerary__stop" data-stop="${i}">${name}</span>${i < d.stops.length - 1 ? '<span class="itinerary__arrow"> → </span>' : ''}`;
           }).join('')
           : '—';
@@ -741,7 +751,7 @@
     const zilas = DATA.zilas.filter((x) => x.zone === z.name);
     const items = zilas.map((g) => {
         const c = DATA.palette[g.top] || DATA.palette.OTHER;
-        return `<button class="zila-sweep-item" type="button" data-zila="${htmlEsc(g.name)}"><span class="ac-dot" style="background:${c.base}"></span><b>${htmlEsc(g.name)}</b><small>${g.count} विधानसभा · ${g.top}</small></button>`;
+        return `<button class="zila-sweep-item" type="button" data-zila="${htmlEsc(g.name)}"><span class="ac-dot" style="background:${c.base}"></span><b>${htmlEsc(hiLookup('district', g.name))}</b><small>${g.count} विधानसभा · ${htmlEsc(PALETTE_LABELS[g.top] || g.top)}</small></button>`;
     }).join('');
     return `${zoneHeader(z, 'पार्टी जिला स्वीप')}
       <p class="panel__lede">${z.zilas} पार्टी ज़िले, ${z.acs} विधानसभा से बने। सीमाएँ विधानसभा संख्या जोड़ से बनी हैं।</p>
@@ -757,10 +767,10 @@
     });
     let out = '<div class="ac-groups">';
     groups.forEach((list, zila) => {
-      out += `<div class="ac-group"><div class="ac-group__head"><span>${htmlEsc(zila)}</span><small>${list.length} विधानसभा</small></div><ul class="ac-list">`;
+      out += `<div class="ac-group"><div class="ac-group__head"><span>${htmlEsc(hiLookup('district', zila))}</span><small>${list.length} विधानसभा</small></div><ul class="ac-list">`;
       list.forEach((a) => {
         const c = DATA.palette[a.p] || DATA.palette.OTHER;
-        out += `<li data-ac="${a.no}" tabindex="0"><span class="ac-no">${a.no}</span><span class="ac-dot" style="background:${c.shades[a.b]}"></span><span class="ac-name" title="${htmlEsc(a.n)}">${htmlEsc(a.n)}</span><span class="ac-party" style="background:${c.base}">${a.p}</span><span class="ac-margin">${a.mp}%</span></li>`;
+        out += `<li data-ac="${a.no}" tabindex="0"><span class="ac-no">${a.no}</span><span class="ac-dot" style="background:${c.shades[a.b]}"></span><span class="ac-name" title="${htmlEsc(hiLookup('ac', a.n))}">${htmlEsc(hiLookup('ac', a.n))}</span><span class="ac-party" style="background:${c.base}">${htmlEsc(PALETTE_LABELS[a.p] || a.p)}</span><span class="ac-margin">${a.mp}%</span></li>`;
       });
       out += '</ul></div>';
     });
@@ -773,7 +783,7 @@
       <p class="panel__lede">${z.acs} क्षेत्र, पार्टी जिला अनुसार। रंग की गहराई = विजय अंतर।</p>
       <div class="controls">
         <input id="ac-search" type="search" placeholder="विधानसभा नाम / संख्या खोजें…" aria-label="विधानसभा खोजें" />
-        <select id="ac-filter" aria-label="पार्टी अनुसार फ़िल्टर"><option value="">सभी पार्टियाँ</option>${Object.keys(DATA.palette).map((p) => `<option value="${p}">${p}</option>`).join('')}</select>
+        <select id="ac-filter" aria-label="पार्टी अनुसार फ़िल्टर"><option value="">सभी पार्टियाँ</option>${Object.keys(DATA.palette).map((p) => `<option value="${p}">${htmlEsc(PALETTE_LABELS[p] || p)}</option>`).join('')}</select>
       </div>
       <div id="ac-groups-wrap">${acListHTML(acs)}</div>
       <div class="panel__footer">किसी पंक्ति को चुनें ताकि मानचित्र पर वह क्षेत्र हाइलाइट हो।</div>
@@ -852,7 +862,7 @@
         const p = filter.value;
         const acs = DATA.acs.filter((a) => a.zn === activeChapterKey.split(':')[1]
           && (!p || a.p === p)
-          && (!q || a.n.toLowerCase().includes(q) || String(a.no).includes(q)));
+          && (!q || a.n.toLowerCase().includes(q) || hiLookup('ac', a.n).toLowerCase().includes(q) || String(a.no).includes(q)));
         $('#ac-groups-wrap').innerHTML = acListHTML(acs);
         bindPanelEvents();
       };
@@ -907,9 +917,9 @@
     const c = DATA.palette[a.p] || DATA.palette.OTHER;
     const tip = $('#tooltip');
     tip.innerHTML = `
-      <div class="tooltip__top"><span class="tooltip__no">AC ${a.no}</span><span class="tooltip__name">${htmlEsc(a.n)}</span></div>
-      <div class="tooltip__meta">${htmlEsc(a.z)} · ${htmlEsc(a.zn)} · LS ${htmlEsc(a.l)}</div>
-      <div class="tooltip__result"><span class="tooltip__swatch" style="background:${c.base}"></span><b>${a.p} · ${htmlEsc(a.w)}</b><span class="tooltip__margin">+${num(a.m)} (${a.mp}%)</span></div>
+      <div class="tooltip__top"><span class="tooltip__no">विधानसभा ${a.no}</span><span class="tooltip__name">${htmlEsc(hiLookup('ac', a.n))}</span></div>
+      <div class="tooltip__meta">${htmlEsc(hiLookup('district', a.z))} · ${htmlEsc(hiZone(a.zn))} · लोकसभा ${htmlEsc(hiLookup('ls', a.l))}</div>
+      <div class="tooltip__result"><span class="tooltip__swatch" style="background:${c.base}"></span><b>${htmlEsc(PALETTE_LABELS[a.p] || a.p)} · ${htmlEsc(hiLookup('winner', a.w))}</b><span class="tooltip__margin">+${num(a.m)} (${a.mp}%)</span></div>
     `;
     tip.hidden = false;
     const w = tip.offsetWidth;
