@@ -882,7 +882,22 @@
     rail.querySelectorAll('.zone-rail__btn').forEach((b) => {
       b.addEventListener('click', () => {
         const z = DATA.zones[Number(b.dataset.zoneIdx)];
-        jumpToKeyframe(z._zoneIndex);
+        const routeDays = (window.UP_ROUTE && window.UP_ROUTE.days) || [];
+
+        // Prefer today's itinerary day when it belongs to this zone; otherwise
+        // keep the user on the active day if already in this zone; otherwise
+        // jump to the first itinerary day of the clicked zone.
+        let targetDayIdx = -1;
+        if (todayDayIdx != null && routeDays[todayDayIdx] && routeDays[todayDayIdx].zone === z.name) {
+          targetDayIdx = todayDayIdx;
+        } else if (activeDayIdx != null && routeDays[activeDayIdx] && routeDays[activeDayIdx].zone === z.name) {
+          targetDayIdx = activeDayIdx;
+        } else {
+          targetDayIdx = routeDays.findIndex((d) => d.zone === z.name);
+        }
+
+        if (targetDayIdx >= 0) jumpToDay(targetDayIdx);
+        else jumpToKeyframe(z._zoneIndex);
       });
     });
   }
