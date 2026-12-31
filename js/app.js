@@ -546,6 +546,9 @@
     };
     setPovScale();
 
+    // Keep the BJP flag centered on its path point and on the same path as the dark trail.
+    gsap.set('.dot-end', { xPercent: -50, yPercent: -50, transformOrigin: '50% 50%' });
+
     tl = gsap.timeline({
       onUpdate: () => {
         lastProgress = tl.progress();
@@ -572,7 +575,16 @@
         scrub: 0.4,
       },
     })
-      .to('.dot-end', { motionPath: '.path-remaining', duration: total, immediateRender: true, ease: 'none' }, 0);
+      .to('.dot-end', {
+        motionPath: {
+          path: '#path-done',
+          align: '#path-done',
+          alignOrigin: [0.5, 0.5],
+        },
+        duration: total,
+        immediateRender: true,
+        ease: 'none',
+      }, 0);
 
     tl.fromTo(povScale,
       { value: scaleAnchors[0].scale },
