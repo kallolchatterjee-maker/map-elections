@@ -783,7 +783,7 @@
       out += `<div class="ac-group"><div class="ac-group__head"><span>${htmlEsc(hiLookup('district', zila))}</span><small>${list.length} विधानसभा</small></div><ul class="ac-list">`;
       list.forEach((a) => {
         const c = DATA.palette[a.p] || DATA.palette.OTHER;
-        out += `<li data-ac="${a.no}" tabindex="0"><span class="ac-no">${a.no}</span><span class="ac-dot" style="background:${c.shades[a.b]}"></span><span class="ac-name" title="${htmlEsc(hiLookup('ac', a.n))}">${htmlEsc(hiLookup('ac', a.n))}</span><span class="ac-party" style="background:${c.base}">${htmlEsc(PALETTE_LABELS[a.p] || a.p)}</span><span class="ac-margin">${a.mp}%</span></li>`;
+        out += `<li data-ac="${a.no}" tabindex="0"><span class="ac-no">${a.no}</span><span class="ac-dot" style="background:${c.base}"></span><span class="ac-name" title="${htmlEsc(hiLookup('ac', a.n))}">${htmlEsc(hiLookup('ac', a.n))}</span><span class="ac-party" style="background:${c.base}">${htmlEsc(PALETTE_LABELS[a.p] || a.p)}</span><span class="ac-margin">${a.mp}%</span></li>`;
       });
       out += '</ul></div>';
     });
@@ -888,9 +888,8 @@
   function buildLegend() {
     const wrap = $('#legend-parties');
     wrap.innerHTML = Object.entries(DATA.palette).map(([code, info]) => `
-      <div class="legend__party" title="${htmlEsc(info.name)} · ${htmlEsc(info.hi)}">
-        <span>${htmlEsc(PALETTE_LABELS[code] || code)}</span>
-        ${info.shades.map((c) => `<i style="background:${c}"></i>`).join('')}
+      <div class="legend__party" title="${htmlEsc(info.name)} ? ${htmlEsc(info.hi)}">
+        <span><i class="legend__swatch" style="background:${info.base}"></i>${htmlEsc(PALETTE_LABELS[code] || code)}</span>
       </div>
     `).join('');
   }

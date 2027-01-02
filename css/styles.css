@@ -602,23 +602,10 @@ button { font: inherit; }
 .legend__head { display: flex; flex-direction: column; gap: 2px; }
 .legend__head strong { font-family: var(--font-hi); font-size: 12.5px; color: var(--navy); }
 .legend__note { font-size: 9.5px; color: var(--muted); }
-.legend__bands {
-  display: grid;
-  grid-template-columns: 1fr repeat(4, auto);
-  gap: 6px; align-items: center;
-  margin: 8px 0 7px;
-  font-size: 9.5px; color: var(--muted); font-weight: 600;
-}
-.legend__bands b { color: var(--navy); font-weight: 700; }
-.legend__parties { display: flex; flex-direction: column; gap: 3px; max-height: 176px; overflow-y: auto; }
-.legend__party {
-  display: grid;
-  grid-template-columns: 108px repeat(4, 1fr);
-  gap: 4px; align-items: center;
-  font-size: 10px;
-}
-.legend__party span:first-child { font-weight: 700; color: var(--navy); display: flex; align-items: center; gap: 5px; }
-.legend__party i { height: 11px; border-radius: 2px; display: block; border: 1px solid rgba(14,43,74,.08); }
+.legend__parties { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; margin-top: 10px; }
+.legend__party { font-size: 11px; }
+.legend__party span { font-weight: 600; color: var(--navy); display: flex; align-items: center; gap: 8px; font-family: var(--font-hi); }
+.legend__swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: none; border: 1px solid rgba(20,38,56,.08); }
 
 /* -------------------------------------------------------------- tooltip */
 .tooltip {
