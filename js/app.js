@@ -104,7 +104,6 @@
         <stop offset="0%" stop-color="#FAFBFC"/><stop offset="68%" stop-color="#F1F4F5"/><stop offset="100%" stop-color="#E8ECEE"/>
       </radialGradient></defs>
       <rect x="-1500" y="-1500" width="4500" height="4500" fill="url(#g)"/>
-      <path d="${DATA.paths.state}" transform="translate(8 10)" fill="#D9E0E2" opacity=".7" stroke="#D3DBDE" stroke-width="5"/>
       <path d="${DATA.paths.state}" fill="#F8FAFA" opacity=".72"/>
     </svg>`;
     $('.map-image').setAttribute('href', 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
@@ -119,14 +118,14 @@
     acLayer.innerHTML = zilaLayer.innerHTML = zoneLayer.innerHTML = labelsLayer.innerHTML = '';
 
     DATA.acs.forEach((a) => {
-      const shades = DATA.palette[a.p].shades;
-        const path = el('path', {
-          class: 'ac',
-          d: a.d,
-          fill: shades[a.b],
-          stroke: '#FFFFFF',
-          'stroke-width': '0.25',
-          'data-no': a.no,
+      const party = DATA.palette[a.p] || DATA.palette.OTHER;
+      const path = el('path', {
+        class: 'ac',
+        d: a.d,
+        fill: party.base,
+        stroke: '#FFFFFF',
+        'stroke-width': '0.25',
+        'data-no': a.no,
         tabindex: '0',
         role: 'button',
         'aria-label': `विधानसभा ${a.no} ${hiLookup('ac', a.n)}, ${hiLookup('district', a.z)}, ${hiZone(a.zn)}, 2022 विजेता ${PALETTE_LABELS[a.p] || a.p}`,
@@ -793,7 +792,7 @@
   function acPanel(z) {
     const acs = DATA.acs.filter((a) => a.zn === z.name);
     return `${zoneHeader(z, 'विधानसभा सूची और 2022 परिणाम')}
-      <p class="panel__lede">${z.acs} क्षेत्र, पार्टी जिला अनुसार। रंग की गहराई = विजय अंतर।</p>
+      <p class="panel__lede">${z.acs} क्षेत्र, पार्टी जिला अनुसार। मानचित्र का रंग 2022 की विजेता पार्टी दर्शाता है।</p>
       <div class="controls">
         <input id="ac-search" type="search" placeholder="विधानसभा नाम / संख्या खोजें…" aria-label="विधानसभा खोजें" />
         <select id="ac-filter" aria-label="पार्टी अनुसार फ़िल्टर"><option value="">सभी पार्टियाँ</option>${Object.keys(DATA.palette).map((p) => `<option value="${p}">${htmlEsc(PALETTE_LABELS[p] || p)}</option>`).join('')}</select>
@@ -809,7 +808,7 @@
       <div class="panel__kicker">सारांश</div>
       <h1>2022 परिणाम</h1>
       <h2><small>403 सीटें · 6 क्षेत्र · 98 पार्टी जिले</small></h2>
-      <p class="panel__lede">2022 उत्तर प्रदेश चुनाव में भाजपा ने <strong>403 में से ${bjp}</strong> सीटें जीतीं। रंग की गहराई विजय अंतर दर्शाती है।</p>
+      <p class="panel__lede">2022 उत्तर प्रदेश चुनाव में भाजपा ने <strong>403 में से ${bjp}</strong> सीटें जीतीं। मानचित्र का रंग विजेता पार्टी दर्शाता है।</p>
       <div class="callout">रंग कुंजी सभी मानचित्रों और राज्यों में एक समान है। यह 2022 सामान्य चुनाव परिणाम है, बाद के उपचुनाव नहीं।</div>
       <div class="panel__divider"></div>
       ${itineraryHTML()}
