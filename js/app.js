@@ -888,7 +888,7 @@
   function buildLegend() {
     const wrap = $('#legend-parties');
     wrap.innerHTML = Object.entries(DATA.palette).map(([code, info]) => `
-      <div class="legend__party" title="${htmlEsc(info.name)} ? ${htmlEsc(info.hi)}">
+      <div class="legend__party" title="${htmlEsc(info.name)} · ${htmlEsc(info.hi)}">
         <span><i class="legend__swatch" style="background:${info.base}"></i>${htmlEsc(PALETTE_LABELS[code] || code)}</span>
       </div>
     `).join('');
@@ -1121,6 +1121,6 @@
   }).catch((err) => {
     console.error(err);
     hideLoader();
-    $('#panel-content').innerHTML = `<div class="panel__kicker">???? ??????</div><h2>???????? ???? ??? ???? ?? ???</h2><p class="panel__lede">${htmlEsc(err.message)}</p>`;
+    $('#panel-content').innerHTML = `<div class="panel__kicker">डेटा त्रुटि</div><h2>मानचित्र डेटा लोड नहीं हो सका</h2><p class="panel__lede">${htmlEsc(err.message)}</p>`;
   });
 })();
