@@ -602,10 +602,12 @@ button { font: inherit; }
 .legend__head { display: flex; flex-direction: column; gap: 2px; }
 .legend__head strong { font-family: var(--font-hi); font-size: 12.5px; color: var(--navy); }
 .legend__note { font-size: 9.5px; color: var(--muted); }
+.legend__source { font-size: 9px; color: #7A8691; margin-top: 2px; font-family: var(--font-hi); }
 .legend__parties { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; margin-top: 10px; }
-.legend__party { font-size: 11px; }
+.legend__party { font-size: 11px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .legend__party span { font-weight: 600; color: var(--navy); display: flex; align-items: center; gap: 8px; font-family: var(--font-hi); }
 .legend__swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: none; border: 1px solid rgba(20,38,56,.08); }
+.legend__count { font-size: 11px; font-weight: 700; color: #243240; font-variant-numeric: tabular-nums; }
 
 /* -------------------------------------------------------------- tooltip */
 .tooltip {

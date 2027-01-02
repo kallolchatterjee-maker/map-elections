@@ -887,11 +887,16 @@
   /* ---------------------------------------------------------- legend & rail */
   function buildLegend() {
     const wrap = $('#legend-parties');
-    wrap.innerHTML = Object.entries(DATA.palette).map(([code, info]) => `
-      <div class="legend__party" title="${htmlEsc(info.name)} · ${htmlEsc(info.hi)}">
+    const counts = {};
+    DATA.acs.forEach((a) => { counts[a.p] = (counts[a.p] || 0) + 1; });
+    wrap.innerHTML = Object.entries(DATA.palette).map(([code, info]) => {
+      const seats = counts[code] || 0;
+      return `
+      <div class="legend__party" title="${htmlEsc(info.name)} ? ${htmlEsc(info.hi)} ? ${seats} ?????">
         <span><i class="legend__swatch" style="background:${info.base}"></i>${htmlEsc(PALETTE_LABELS[code] || code)}</span>
-      </div>
-    `).join('');
+        <b class="legend__count">${seats}</b>
+      </div>`;
+    }).join('');
   }
 
   function buildZoneRail() {
