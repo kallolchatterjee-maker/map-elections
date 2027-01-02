@@ -64,6 +64,19 @@
   let lastProgress = 0;
 
   const $ = (sel) => document.querySelector(sel);
+  const hideLoader = () => {
+    const loader = $('#loader');
+    if (!loader || loader.classList.contains('is-hidden')) return;
+    const finish = () => {
+      loader.classList.add('is-hidden');
+      setTimeout(() => loader.remove(), 900);
+    };
+    // Keep the intro visible briefly for a deliberate, sleek reveal.
+    const minDelay = 900;
+    const elapsed = performance.now() - (window.__loaderStart || 0);
+    setTimeout(finish, Math.max(0, minDelay - elapsed));
+  };
+  window.__loaderStart = performance.now();
   const el = (tag, attrs = {}, text) => {
     const node = document.createElementNS(SVG_NS, tag);
     for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
@@ -1105,8 +1118,10 @@
       $('#legend').classList.add('is-hidden');
       $('#legend-toggle').setAttribute('aria-expanded', 'false');
     }
+    hideLoader();
   }).catch((err) => {
     console.error(err);
-    $('#panel-content').innerHTML = `<div class="panel__kicker">Data error</div><h2>Could not load map data</h2><p class="panel__lede">${htmlEsc(err.message)}. Run <code>python build_map_data.py</code> first.</p>`;
+    hideLoader();
+    $('#panel-content').innerHTML = `<div class="panel__kicker">???? ??????</div><h2>???????? ???? ??? ???? ?? ???</h2><p class="panel__lede">${htmlEsc(err.message)}</p>`;
   });
 })();
